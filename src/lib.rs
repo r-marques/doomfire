@@ -79,7 +79,8 @@ impl DoomFire {
                     self.fire_pixels[src - FIRE_WIDTH] = 0;
                 } else {
                     let rand_idx = (rng.gen_range(0.0, 3.0) + 0.5) as usize & 3;
-                    let dst = src - rand_idx + 1;
+                    // NOTE: .max mitigates potential underflow.
+                    let dst = (src - rand_idx + 1).max(FIRE_WIDTH);
                     self.fire_pixels[dst - FIRE_WIDTH] = pixel - (rand_idx & 1);
                 }
             }
